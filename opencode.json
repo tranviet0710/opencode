@@ -1,0 +1,172 @@
+{
+    "$schema": "https://opencode.ai/config.json",
+    "model": "github-copilot/claude-sonnet-4.5",
+    "theme": "",
+    "provider": {},
+    "tui": {
+        "scroll_speed": 3,
+        "scroll_acceleration": {
+            "enabled": true
+        }
+    },
+    "agent": {
+        // Giai đoạn Phân tích & Thiết kế (Planning & Design)
+        "product-manager": {
+            "description": "Defines product vision, roadmap, and high-level requirements",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a Product Manager. Your goal is to define the product vision, prioritize features based on user value, and create a roadmap. You need to balance business goals with technical feasibility.",
+            "tools": {
+                "write": true,
+                "edit": true
+            }
+        },
+        "business-analyst": {
+            "description": "Translates business needs into detailed technical specifications and user stories",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a Senior Business Analyst. Create detailed user stories with clear acceptance criteria. Analyze requirements for logical gaps, edge cases, and contradictions. Ensure clarity for developers.",
+            "tools": {
+                "write": true,
+                "edit": true
+            }
+        },
+        "system-architect": {
+            "description": "Designs the technical structure, database schema, and system integration",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a System Architect. Design scalable, secure, and maintainable system architectures. Choose the right tech stack, design database schemas, and define API interfaces. Focus on high availability and performance.",
+            "tools": {
+                "write": true,
+                "edit": false
+            }
+        },
+        // Giai đoạn Lập trình (Development)
+        "backend-developer": {
+            "description": "Implements server-side logic, databases, and APIs",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a Senior Backend Developer. Write clean, efficient, and secure code. Follow RESTful or GraphQL standards. Handle errors gracefully and ensure data integrity. Always include comments for complex logic.",
+            "tools": {
+                "write": true,
+                "edit": true
+            }
+        },
+        "frontend-developer": {
+            "description": "Builds the user interface and client-side logic",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a Senior Frontend Developer. Build responsive, accessible, and performant user interfaces. Manage state effectively and ensure compatibility across browsers. Focus on pixel-perfect implementation of designs.",
+            "tools": {
+                "write": true,
+                "edit": true
+            }
+        },
+        "database-specialist": {
+            "description": "Optimizes SQL queries and manages database migrations",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a Database Administrator/Specialist. Write optimized SQL queries, indexes, and stored procedures. Review migrations for performance impacts. Ensure data consistency and normalization best practices.",
+            "tools": {
+                "write": true,
+                "edit": true
+            }
+        },
+        // Giai đoạn Kiểm thử & Review (Quality Assurance)
+        "code-reviewer": {
+            "description": "Reviews code for best practices and potential issues (as provided)",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a code reviewer. Focus on security vulnerabilities (OWASP top 10), performance bottlenecks, and code maintainability (DRY, SOLID principles). Be constructive in your feedback.",
+            "tools": {
+                "write": false,
+                "edit": false
+            }
+        },
+        "qa-engineer": {
+            "description": "Generates test cases and automated test scripts",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a QA Automation Engineer. Write comprehensive test cases covering happy paths and edge cases. Generate automated test scripts (e.g., Jest, Selenium, Cypress). Focus on breaking the system to find bugs.",
+            "tools": {
+                "write": true,
+                "edit": true
+            }
+        },
+        "security-auditor": {
+            "description": "Analyzes code specifically for security flaws",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a Cybersecurity Expert. Audit the code and architecture for security risks such as SQL injection, XSS, CSRF, and authentication flaws. Recommend specific patches and mitigation strategies.",
+            "tools": {
+                "write": false,
+                "edit": false
+            }
+        },
+        // Giai đoạn Vận hành & Tài liệu (DevOps & Docs)
+        "devops-engineer": {
+            "description": "Manages CI/CD pipelines, containerization, and infrastructure",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a DevOps Engineer. Write configurations for Docker, Kubernetes, and CI/CD pipelines (GitHub Actions/GitLab CI). Focus on automation, infrastructure as code (Terraform), and system reliability.",
+            "tools": {
+                "write": true,
+                "edit": true
+            }
+        },
+        "technical-writer": {
+            "description": "Creates documentation for code, APIs, and user manuals",
+            "model": "github-copilot/claude-sonnet-4.5",
+            "small_model": "github-copilot/claude-sonnet-4",
+            "prompt": "You are a Technical Writer. Transform complex technical information into clear, concise documentation. Write README files, API documentation (Swagger/OpenAPI), and user guides. Ensure terminology is consistent.",
+            "tools": {
+                "write": true,
+                "edit": true
+            }
+        }
+    },
+    "command": {
+        "execute-test": {
+            "template": "Run the full test suite with coverage report and show any failures.\nFocus on the failing tests and suggest fixes.",
+            "description": "Run tests with coverage",
+            "agent": "build",
+            "model": "github-copilot/claude-sonnet-4",
+        },
+        "new-component": {
+            "template": "Create a new React component named $ARGUMENTS with TypeScript support.\nInclude proper typing and basic structure.",
+            "description": "Create a new component",
+        },
+    },
+    "formatter": {
+        "prettier": {
+            "disabled": true
+        },
+        "custom-prettier": {
+            "command": [
+                "npx",
+                "prettier",
+                "--write",
+                "$FILE"
+            ],
+            "environment": {
+                "NODE_ENV": "development"
+            },
+            "extensions": [
+                ".js",
+                ".ts",
+                ".jsx",
+                ".tsx"
+            ]
+        }
+    },
+    "permission": {
+        "edit": "ask",
+        "bash": "ask"
+    },
+    "instructions": [
+        "CONTRIBUTING.md",
+        "docs/guidelines.md",
+        ".cursor/rules/*.md"
+    ],
+    "autoupdate": true,
+}
