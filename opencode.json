@@ -160,8 +160,19 @@
         }
     },
     "permission": {
-        "edit": "ask",
-        "bash": "ask"
+        "edit": "allow",
+        "bash": {
+            "git push": "ask",
+            "git status": "allow",
+            "git diff": "allow",
+            "npm run build": "allow",
+            "ls": "allow",
+            "pwd": "allow"
+        },
+        "skill": "ask",
+        "webfetch": "ask",
+        "doom_loop": "allow",
+        "external_directory": "ask"
     },
     "instructions": [
         "CONTRIBUTING.md",
